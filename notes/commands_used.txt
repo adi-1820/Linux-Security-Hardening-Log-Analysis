@@ -1,0 +1,41 @@
+# System Update
+sudo apt update
+sudo apt upgrade -y
+
+# User Management
+sudo adduser analyst
+sudo usermod -aG sudo analyst
+
+# Network Information
+ip a
+
+# Firewall (UFW)
+sudo ufw allow ssh
+sudo ufw enable
+sudo ufw status
+sudo ufw status verbose
+
+# SSH Service
+sudo apt install openssh-server -y
+sudo systemctl start ssh
+sudo systemctl enable ssh
+sudo systemctl status ssh
+
+# Log Analysis
+sudo cat /var/log/auth.log
+sudo cat /var/log/auth.log | grep "Failed"
+sudo cat /var/log/auth.log | grep "Accepted"
+
+# Kali Linux – Network Scan
+nmap <ubuntu-ip>
+
+# Kali Linux – SSH Attempts
+ssh fakeuser@<ubuntu-ip>
+ssh <valid-user>@<ubuntu-ip>
+
+# Fail2Ban Installation & Status
+sudo apt install fail2ban -y
+sudo systemctl enable fail2ban
+sudo systemctl start fail2ban
+sudo systemctl status fail2ban
+sudo fail2ban-client status
